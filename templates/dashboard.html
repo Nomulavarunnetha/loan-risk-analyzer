@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/home">Home</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/customers">Customers</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="container">
+    <h1>Loan Risk Dashboard</h1>
+
+    <h3>Total Customers: {{ total }}</h3>
+
+    <!-- ✅ Chart Wrapper (controls size) -->
+    <div style="width: 300px; margin: 20px auto;">
+        <canvas id="riskChart"></canvas>
+    </div>
+</div>
+
+<script>
+    const ctx = document.getElementById('riskChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['High Risk', 'Medium Risk', 'Low Risk'],
+            datasets: [{
+                data: [{{ high }}, {{ medium }}, {{ low }}],
+                backgroundColor: ['red', 'orange', 'green']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Risk Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=3">
+</head>
+
+<body>
+
+<div class="navbar">
+    <a href="/home">Home</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/customers">Customers</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="container">
+    <h1>Loan Risk Analyzer</h1>
+
+    <form action="/predict" method="post">
+        <input type="text" name="name" placeholder="Customer Name" required>
+        <input type="number" name="income" placeholder="Income" required>
+        <input type="number" name="loan" placeholder="Loan Amount" required>
+
+        <button type="submit">Check Risk</button>
+    </form>
+</div>
+
+</body>
+</html>

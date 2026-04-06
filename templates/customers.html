@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=4">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/home">Home</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/customers">Customers</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="container container-wide">
+    <h1>Customer Records</h1>
+
+    <!-- 🔍 SEARCH BAR -->
+    <form method="get" action="/customers" style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+        <input type="text" name="name" placeholder="Search by name">
+
+        <select name="risk">
+            <option value="All">All Risk</option>
+            <option value="High Risk">High Risk</option>
+            <option value="Medium Risk">Medium Risk</option>
+            <option value="Low Risk">Low Risk</option>
+        </select>
+
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- 📊 TABLE WRAPPER -->
+    <div style="overflow-x:auto;">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Income</th>
+                <th>Loan</th>
+                <th>Risk</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for c in customers %}
+            <tr>
+                <td>{{ c.id }}</td>
+                <td>{{ c.name }}</td>
+                <td>{{ c.income }}</td>
+                <td>{{ c.loan_amount }}</td>
+                <td>{{ c.risk }}</td>
+                <td>
+                    <a href="/edit/{{ c.id }}">Edit</a> |
+                    <a href="/delete/{{ c.id }}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
